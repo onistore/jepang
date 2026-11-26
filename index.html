@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pilih Materi — SREXS Learn Japanese</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">日</div>
+        <span>SREXS LEARN JAPANESE</span>
+      </div>
+      <button id="logout" class="outline" type="button">Keluar</button>
+    </header>
+
+    <section class="material-page">
+      <h1>Pilih materi belajar</h1>
+      <p class="material-subtitle">Pilih yang ingin kamu pelajari.</p>
+
+      <div class="material-grid">
+        <a class="material-card" href="hiragana/index.html">
+          <div class="material-icon jp">あ</div>
+          <h2>Hiragana</h2>
+          <p>46 huruf dasar Hiragana beserta cara bacanya.</p>
+          <strong>Mulai belajar →</strong>
+        </a>
+
+        <a class="material-card" href="katakana/index.html">
+          <div class="material-icon jp">ア</div>
+          <h2>Katakana</h2>
+          <p>46 huruf dasar Katakana untuk kata serapan.</p>
+          <strong>Mulai belajar →</strong>
+        </a>
+
+        <a class="material-card" href="26nov/index.html">
+          <div class="material-icon jp">Koskat 26 nov 2026</div>
+          <h2>Kosakata</h2>
+          <p>Kosakata pada tanggal 26 November 2026</p>
+          <strong>Mulai belajar →</strong>
+        </a>
+
+        <a class="material-card" href="buat/index.html">
+          <div class="material-icon">🛠️</div>
+          <h2>Buat Kosakata</h2>
+          <p>Buat kosakata baru sendiri, lengkap dengan ekspor &amp; impor.</p>
+          <strong>Mulai belajar →</strong>
+        </a>
+      </div>
+
+      <div class="notice">
+        Penting: login ini hanya untuk melindungi file dari akses ilegal. Ini bukan proteksi keamanan server.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logo">SREXS Learn Japanese</div>
+    <p>Platform belajar kosakata Bahasa Jepang untuk membantu belajar lebih mudah dan menyenangkan.</p>
+    <div class="footer-info"><span>Belajar sedikit hari ini ❤️ 🇯🇵</span></div>
+    <div class="footer-bottom">&copy; 2026 Onistore.</div>
+  </footer>
+
+  <script>
+    if (!sessionStorage.getItem('srexsApprovedUser')) location.replace('login.html');
+    document.getElementById('logout').addEventListener('click', () => {
+      sessionStorage.removeItem('srexsApprovedUser');
+      location.replace('login.html');
+    });
+  </script>
+</body>
+</html>

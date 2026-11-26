@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Login — SREXS Learn Japanese</title>
+    
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="data-user.js"></script>
+</head>
+<body>
+    <div class="auth">
+        <div class="authbox">
+            <div class="logo">日</div>
+
+            <h1>SREXS Learn Japanese</h1>
+            <div class="muted">Masuk ke ruang belajar kosakata Jepang.</div>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input class="field" id="username" autocomplete="username" required placeholder="Username">
+
+                <label for="password">Password</label>
+                <input class="field" id="password" type="password" autocomplete="current-password" required placeholder="Password">
+
+                <div id="msg" class="message"></div>
+
+                <button class="primary" style="width:100%;margin-top:18px">Login</button>
+            </form>
+
+            <button class="outline" id="register" type="button" style="width:100%;margin-top:10px">Daftar lewat WhatsApp</button>
+
+            <div class="notice">Akun baru perlu disetujui admin. Login ini bukan perlindungan keamanan sungguhan.</div>
+        </div>
+    </div>
+
+    <script>
+        const WA_NUMBER='6283896816700';
+
+        document.getElementById('loginForm').addEventListener('submit',e=>{
+            e.preventDefault();
+
+            const u=document.getElementById('username').value.trim();
+            const p=document.getElementById('password').value;
+            const found=APPROVED_USERS.find(x=>x.username===u&&x.password===p);
+
+            if(!found){
+                document.getElementById('msg').textContent='Username atau password salah, atau akun belum disetujui.';
+                return;
+            }
+
+            sessionStorage.setItem('srexsApprovedUser',u);
+            location.href='index.html';
+        });
+
+        document.getElementById('register').addEventListener('click',()=>{
+            const u=document.getElementById('username').value.trim();
+            const p=document.getElementById('password').value;
+            const msg='Halo admin, tolong daftarkan akun SREXS Learn Japanese\nusername: '+u+'\npassword: '+p;
+
+            location.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
+        });
+    </script>
+</body>
+</html>
